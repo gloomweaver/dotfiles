@@ -150,6 +150,7 @@ stow_package "nvim"
 stow_package "aerospace"
 stow_package "starship"
 stow_package "mise"
+stow_package "k9s"
 
 # ── 3b. AI skills (Claude Code + Antigravity) ───────────
 "$DOTFILES_DIR/scripts/link-skills.sh"

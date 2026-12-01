@@ -7,6 +7,11 @@ set fish_greeting ""
 set -gx EDITOR nvim
 set -gx VISUAL nvim
 
+# ── k9s ──────────────────────────────────────────────────
+# Skin lives in the k9s stow package (~/Library/Application Support/k9s/skins/).
+# Set here rather than in k9s' config.yaml, which k9s rewrites on exit.
+set -gx K9S_SKIN catppuccin-mocha
+
 # ── Homebrew ─────────────────────────────────────────────
 if test -f /opt/homebrew/bin/brew
     eval "$(/opt/homebrew/bin/brew shellenv)"

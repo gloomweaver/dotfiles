@@ -16,7 +16,7 @@ The installer is **idempotent** — safe to re-run at any time.
 
 1. Installs Homebrew (if missing)
 2. Installs all packages from `Brewfile.mac` (macOS only)
-3. Stows all configs (fish, ghostty, tmux, nvim, aerospace, starship, mise) and links shared AI skills to Claude Code & Antigravity
+3. Stows all configs (fish, ghostty, tmux, nvim, aerospace, starship, mise, k9s) and links shared AI skills to Claude Code & Antigravity
 4. Sets fish as default shell
 5. Installs Fisher (fish plugin manager) + plugins
 6. Installs TPM (tmux plugin manager)
@@ -35,6 +35,7 @@ The installer is **idempotent** — safe to re-run at any time.
 ├── aerospace/      # AeroSpace — tiling window manager
 ├── starship/       # Starship prompt
 ├── mise/           # mise — global runtime versions (java, …)
+├── k9s/            # k9s — Catppuccin Mocha skin
 ├── skills/         # Shared AI skills (linked to Claude Code & Antigravity)
 ├── scripts/        # Helper scripts (link-skills.sh)
 ├── Brewfile.mac    # Homebrew packages (brew bundle dump to update)
@@ -53,6 +54,7 @@ The installer is **idempotent** — safe to re-run at any time.
 | `aerospace` | `~/.aerospace.toml` | normal |
 | `starship` | `~/.config/starship.toml` | normal |
 | `mise` | `~/.config/mise/config.toml` | normal |
+| `k9s` | `~/Library/Application Support/k9s/skins/` | normal |
 
 ---
 
