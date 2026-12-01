@@ -150,7 +150,9 @@ stow_package "nvim"
 stow_package "aerospace"
 stow_package "starship"
 stow_package "mise"
-stow_package "claude"
+
+# ── 3b. AI skills (Claude Code + Antigravity) ───────────
+"$DOTFILES_DIR/scripts/link-skills.sh"
 
 # ── 4. Fish as default shell ────────────────────────────
 step "Fish shell"

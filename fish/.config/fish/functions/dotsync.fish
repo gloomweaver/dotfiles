@@ -11,6 +11,11 @@ function dotsync
     end
   end
 
+  # Re-link shared AI skills (Claude Code + Antigravity)
+  if test -x ~/dotfiles/scripts/link-skills.sh
+    ~/dotfiles/scripts/link-skills.sh
+  end
+
   git add -A
 
   # Check if there are changes to commit
