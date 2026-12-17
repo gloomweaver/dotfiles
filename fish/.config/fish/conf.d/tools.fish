@@ -15,5 +15,12 @@ if command -q zoxide
     zoxide init --cmd cd fish | source
 end
 
-# mise (runtime versions) — activated by Homebrew's vendor_conf.d/mise-activate.fish,
-# so no explicit `mise activate` is needed here
+# mise (runtime versions)
+# On macOS/Homebrew, vendor_conf.d/mise-activate.fish handles this; on Linux activate directly.
+if command -q mise; and not test -f "$HOMEBREW_PREFIX/share/fish/vendor_conf.d/mise-activate.fish"
+    if status is-interactive
+        mise activate fish | source
+    else
+        mise activate fish --shims | source
+    end
+end

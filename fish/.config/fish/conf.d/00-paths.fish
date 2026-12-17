@@ -8,7 +8,7 @@ set -gx EDITOR nvim
 set -gx VISUAL nvim
 
 # ── k9s ──────────────────────────────────────────────────
-# Skin lives in the k9s stow package (~/Library/Application Support/k9s/skins/).
+# Skin lives in the k9s package (macOS: ~/Library/Application Support/k9s/skins/, Linux: ~/.config/k9s/skins/).
 # Set here rather than in k9s' config.yaml, which k9s rewrites on exit.
 set -gx K9S_SKIN catppuccin-mocha
 
@@ -17,6 +17,8 @@ if test -f /opt/homebrew/bin/brew
     eval "$(/opt/homebrew/bin/brew shellenv)"
 else if test -f /usr/local/bin/brew
     eval "$(/usr/local/bin/brew shellenv)"
+else if test -f /home/linuxbrew/.linuxbrew/bin/brew
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 end
 
 # Use Homebrew ncurses terminfo (has modern capabilities: tmux-direct, Smulx, Setulc, smxx)
@@ -49,11 +51,16 @@ end
 if test -d ~/Library/pnpm
     set -gx PNPM_HOME ~/Library/pnpm
     fish_add_path $PNPM_HOME
+else if test -d ~/.local/share/pnpm
+    set -gx PNPM_HOME ~/.local/share/pnpm
+    fish_add_path $PNPM_HOME
 end
 
 # ── Java (Coursier / Temurin) ────────────────────────────
 if test -d "$HOME/Library/Application Support/Coursier/bin"
     fish_add_path "$HOME/Library/Application Support/Coursier/bin"
+else if test -d "$HOME/.local/share/coursier/bin"
+    fish_add_path "$HOME/.local/share/coursier/bin"
 end
 
 # ── PostgreSQL client (libpq is keg-only: psql, pg_dump, … are not linked) ──

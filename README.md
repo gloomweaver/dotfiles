@@ -4,25 +4,34 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/). C
 
 ## Quick Start
 
+Works on **macOS** and **Fedora Linux** (including headless VMs).
+
 ```bash
 git clone https://github.com/gloomweaver/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./install.sh
 ```
 
-The installer is **idempotent** — safe to re-run at any time.
+The installer is **idempotent**, **OS-aware**, and styled in Catppuccin Mocha using [gum](https://github.com/charmbracelet/gum) (bootstrapped automatically if missing, with a plain-terminal fallback).
+
+### Installer options
+
+```bash
+./install.sh              # Interactive gum wizard (pick package bundles, dotfiles, extras)
+./install.sh --all        # Non-interactive with recommended defaults for the current OS
+./install.sh --minimal    # Non-interactive minimal setup (core CLI + fish, tmux, nvim, starship)
+./install.sh --dry-run    # Preview the plan without making changes
+./install.sh --no-gum     # Force plain terminal prompts
+```
 
 ### What `install.sh` does
 
-1. Installs Homebrew (if missing)
-2. Installs all packages from `Brewfile.mac` (macOS only)
-3. Stows all configs (fish, ghostty, tmux, nvim, aerospace, starship, mise, k9s) and links shared AI skills to Claude Code & Antigravity
-4. Sets fish as default shell
-5. Installs Fisher (fish plugin manager) + plugins
-6. Installs TPM (tmux plugin manager)
-7. Installs runtimes with mise (`mise install`)
-8. Installs VitePlus
-9. Optionally applies macOS defaults (keyboard, Finder, Dock)
+1. Detects the OS (`macOS` vs `Fedora Linux`) and bootstraps `gum` for the interactive UI
+2. Lets you pick **package bundles** for your platform:
+   - **macOS**: `Brewfile.mac` split into *CLI & Formulae* and *GUI Apps & Fonts*
+   - **Fedora**: native `dnf` + COPR / official installers split into *Core CLI & Shell*, *Terminal Extras*, *Dev & Languages*, and *Cloud & Kubernetes*
+3. Lets you pick **dotfile configs** to link (`fish`, `tmux`, `nvim`, `starship`, `mise`, `k9s`, shared AI `skills`, plus `ghostty` & `aerospace` on macOS)
+4. Lets you pick **post-install steps**: Fish default shell, Fisher + plugins, TPM, `mise install`, VitePlus, and macOS defaults (macOS only)
 
 ## Structure
 
@@ -37,24 +46,24 @@ The installer is **idempotent** — safe to re-run at any time.
 ├── mise/           # mise — global runtime versions (java, …)
 ├── k9s/            # k9s — Catppuccin Mocha skin
 ├── skills/         # Shared AI skills (linked to Claude Code & Antigravity)
-├── scripts/        # Helper scripts (link-skills.sh)
+├── scripts/        # Helper scripts (link-skills.sh) and installer libraries (lib/)
 ├── Brewfile.mac    # Homebrew packages (brew bundle dump to update)
-├── install.sh      # Idempotent installer
+├── install.sh      # Interactive OS-aware installer (gum)
 └── .gitignore
 ```
 
 ### Stow packages
 
-| Package | Target | Stow mode |
+| Package | Target | Platform |
 |---|---|---|
-| `fish` | `~/.config/fish/` | normal |
-| `ghostty` | `~/.config/ghostty/` | normal |
-| `tmux` | `~/.tmux.conf` | normal |
-| `nvim` | `~/.config/nvim/` | normal |
-| `aerospace` | `~/.aerospace.toml` | normal |
-| `starship` | `~/.config/starship.toml` | normal |
-| `mise` | `~/.config/mise/config.toml` | normal |
-| `k9s` | `~/Library/Application Support/k9s/skins/` | normal |
+| `fish` | `~/.config/fish/` | macOS, Linux |
+| `tmux` | `~/.tmux.conf` | macOS, Linux |
+| `nvim` | `~/.config/nvim/` | macOS, Linux |
+| `starship` | `~/.config/starship.toml` | macOS, Linux |
+| `mise` | `~/.config/mise/config.toml` | macOS, Linux |
+| `k9s` | `~/Library/Application Support/k9s/skins/` (macOS) / `~/.config/k9s/skins/` (Linux) | macOS, Linux |
+| `ghostty` | `~/.config/ghostty/` | macOS |
+| `aerospace` | `~/.aerospace.toml` | macOS |
 
 ---
 

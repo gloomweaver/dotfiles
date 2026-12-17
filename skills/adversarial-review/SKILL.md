@@ -14,7 +14,9 @@ Analyze the diff between the current branch and `main` (or specified target). Ch
    - Identify N+1 query patterns, lack of indexing on filtered columns, and transaction leaks.
 3. **Defensive Ingestion:**
    - Are external inputs strictly validated at the boundary, or are unchecked primitives passed into domain logic?
-4. **Output Format:**
+4. **Verify Before Reporting:**
+   - Challenge every finding against callers, mitigations, and real-world exploitability; drop false positives and downgrade theoretical or low-impact issues.
+5. **Output Format:**
    - **Critical Bugs:** Blocker defects that will break production.
    - **Regressions / Performance:** Latency, CPU/memory bloat, unindexed lookups.
    - **Verdict:** Strict `REJECT` or `PASS`. Ignore formatting or stylistic opinions.
