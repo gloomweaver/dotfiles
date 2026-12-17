@@ -1,59 +1,103 @@
-tap "derailed/k9s"
-tap "jesseduffield/lazydocker"
-tap "nikitabobko/tap"
-brew "act"
-brew "awscli"
+# Homebrew packages for macOS, organized into granular installer bundles.
+# Valid standalone Brewfile: `brew bundle --file=Brewfile.mac` installs everything.
+# install.sh parses `# @bundle: <name>` sections so you can pick only what you need.
+
+# @bundle: core
+# Core CLI & Shell (default)
 brew "bat"
 brew "btop"
-brew "cdrtools"
-brew "cloc"
-brew "coursier"
 brew "eza"
 brew "fd"
 brew "fish"
 brew "fzf"
-brew "gh"
 brew "git-delta"
-brew "go"
 brew "gum"
-brew "helm"
 brew "jq"
-brew "kubernetes-cli"
 brew "lazygit"
-brew "mise"
 brew "ncdu"
-brew "neofetch"
 brew "neovim"
+brew "ripgrep"
+brew "starship"
+brew "stow"
+brew "tmux"
+brew "tree"
+brew "wget"
+brew "zoxide"
+
+# @bundle: terminal
+# Terminal & Shell Extras (default)
+tap "jesseduffield/lazydocker"
+brew "cloc"
+brew "gh"
+brew "httpie"
+brew "jesseduffield/lazydocker/lazydocker"
+brew "neofetch"
 brew "nmap"
+brew "ranger"
+brew "rlwrap"
+brew "tree-sitter-cli"
+brew "yazi"
+
+# @bundle: dev
+# Dev, Languages, Data & Testing (default)
+brew "act"
+brew "buf"
+brew "coursier"
+brew "deno"
+brew "duckdb"
+brew "go"
+brew "k6"
+brew "libpq"
+brew "mise"
 brew "oha"
 brew "pipx"
 brew "pkgconf"
+brew "pre-commit"
 brew "protobuf"
-brew "ranger"
-brew "ripgrep"
+brew "python@3.12"
 brew "rustup"
 brew "sbt"
-brew "starship"
-brew "stow"
 brew "temporal"
-brew "tmux"
-brew "tree"
-brew "tree-sitter-cli"
 brew "uv"
 brew "watchman"
-brew "wget"
 brew "wrk"
-brew "yazi"
-brew "zoxide"
+cask "claude-code"
+cask "temurin@11"
+uv "ruff"
+
+# @bundle: cloud
+# Cloud & Kubernetes (default)
+tap "derailed/k9s"
+brew "awscli"
 brew "derailed/k9s/k9s"
-brew "jesseduffield/lazydocker/lazydocker"
+brew "helm"
+brew "kubernetes-cli"
+
+# @bundle: desktop
+# Essential macOS Apps & Fonts (default)
+tap "nikitabobko/tap"
 cask "nikitabobko/tap/aerospace"
-cask "calibre"
-cask "dbeaver-community"
 cask "font-fira-code"
 cask "font-fira-code-nerd-font"
 cask "ghostty"
-cask "keycastr"
 cask "orbstack"
-cask "temurin@11"
-uv "ruff"
+
+# @bundle: media
+# Media, Docs & Image CLI (optional)
+brew "cdrtools"
+brew "ffmpeg"
+brew "imagemagick"
+brew "pandoc"
+brew "yt-dlp"
+
+# @bundle: apps-extra
+# Optional GUI Apps (optional)
+cask "calibre"
+cask "dbeaver-community"
+cask "keycastr"
+
+# @bundle: gamedev
+# Game Dev & 3D (optional)
+cask "blender"
+cask "godot"
+cask "unity-hub"

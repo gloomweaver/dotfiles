@@ -17,21 +17,27 @@ The installer is **idempotent**, **OS-aware**, and styled in Catppuccin Mocha us
 ### Installer options
 
 ```bash
-./install.sh              # Interactive gum wizard (pick package bundles, dotfiles, extras)
+./install.sh              # Interactive gum wizard (or smart re-run menu if already installed)
 ./install.sh --all        # Non-interactive with recommended defaults for the current OS
 ./install.sh --minimal    # Non-interactive minimal setup (core CLI + fish, tmux, nvim, starship)
+./install.sh --sync       # Quick sync: re-link dotfiles & skills only
+./install.sh --packages   # Manage/add package bundles only (e.g. media, optional apps, gamedev)
+./install.sh --force      # Ignore already-installed state and run full setup again
 ./install.sh --dry-run    # Preview the plan without making changes
 ./install.sh --no-gum     # Force plain terminal prompts
 ```
 
 ### What `install.sh` does
 
-1. Detects the OS (`macOS` vs `Fedora Linux`) and bootstraps `gum` for the interactive UI
-2. Lets you pick **package bundles** for your platform:
-   - **macOS**: `Brewfile.mac` split into *CLI & Formulae* and *GUI Apps & Fonts*
-   - **Fedora**: native `dnf` + COPR / official installers split into *Core CLI & Shell*, *Terminal Extras*, *Dev & Languages*, and *Cloud & Kubernetes*
+1. Detects the OS (`macOS` vs `Fedora Linux`), checks if this machine is already configured (`~/.local/state/dotfiles/install.state` or existing dotfiles symlinks), and bootstraps `gum`
+   - On an **already-installed** machine, interactive mode opens a quick menu (*Sync dotfiles*, *Add package bundles*, *Pick specific components*, *Reinstall*, *Exit*) instead of running you through full setup again; non-interactive `--all`/`--minimal` exits cleanly unless `--force` is passed
+2. Lets you pick **granular package bundles** for your platform:
+   - **macOS** (`Brewfile.mac` `# @bundle:` sections):
+     - *Defaults*: `core` (CLI & Shell), `terminal` (yazi, gh, lazydocker, httpie), `dev` (mise, go, rustup, uv, buf, deno, duckdb, k6, claude-code), `cloud` (kubectl, helm, k9s, awscli), `desktop` (Ghostty, AeroSpace, OrbStack, FiraCode fonts)
+     - *Optional (opt-in)*: `media` (ffmpeg, imagemagick, pandoc, yt-dlp, cdrtools), `apps-extra` (Calibre, DBeaver, KeyCastr), `gamedev` (Blender, Godot, Unity Hub)
+   - **Fedora**: `core`, `extras`, `dev`, plus opt-in `cloud` and `media`
 3. Lets you pick **dotfile configs** to link (`fish`, `tmux`, `nvim`, `starship`, `mise`, `k9s`, shared AI `skills`, plus `ghostty` & `aerospace` on macOS)
-4. Lets you pick **post-install steps**: Fish default shell, Fisher + plugins, TPM, `mise install`, VitePlus, and macOS defaults (macOS only)
+4. Lets you pick **post-install steps**: Fish default shell, Fisher + plugins, TPM, VitePlus, `mise install` (auto-enables `node = "lts"` via machine-local `~/.config/mise/config.local.toml` when VitePlus isn't installed), and macOS defaults (macOS only)
 
 ## Structure
 
@@ -284,14 +290,14 @@ dotsync
 
 ### After installing new brew packages
 
-```bash
-cd ~/dotfiles
-brew bundle dump --file=Brewfile.mac --force
-```
+Add the package under the matching `# @bundle: <name>` section in `Brewfile.mac` (you can inspect currently installed formulae/casks with `brew leaves` and `brew list --cask`).
 
-### Re-run full installer
+### Re-run installer
 
 ```bash
 cd ~/dotfiles
-./install.sh
+./install.sh              # Opens quick re-run menu (sync, add bundles, custom, reinstall)
+./install.sh --sync       # Quick dotfile & skills sync
+./install.sh --packages   # Add optional package bundles (media, apps-extra, gamedev, …)
+./install.sh --force      # Force full setup wizard
 ```

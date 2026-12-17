@@ -1,0 +1,8 @@
+# Default stow ignores
+\.git
+\.gitignore
+README.*
+LICENSE.*
+
+# mise-specific: config.local.toml is machine-local
+config\.local\.toml

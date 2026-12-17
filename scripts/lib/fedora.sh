@@ -131,7 +131,9 @@ fedora_install_extras() {
 
     local extra_pkgs=(
         gh
+        httpie
         ranger
+        rlwrap
         cloc
         nmap
         tree-sitter-cli
@@ -232,4 +234,20 @@ fedora_install_cloud() {
             fi
         fi
     fi
+}
+
+# ── Bundle: Media, Docs & Image CLI ──────────────────────
+fedora_install_media() {
+    ui_step "Fedora · Media, Docs & Image CLI"
+
+    local media_pkgs=(
+        ImageMagick
+        ffmpeg-free
+        pandoc
+        yt-dlp
+    )
+
+    info "Installing media & docs packages via dnf..."
+    fedora_dnf_install "${media_pkgs[@]}"
+    ok "Media & docs dnf packages installed"
 }

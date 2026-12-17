@@ -6,6 +6,9 @@
 # Fish generated files (machine-local)
 fish/.config/fish/fish_variables
 
+# mise local overrides (machine-local, e.g. Node fallback when VitePlus is absent)
+mise/.config/mise/config.local.toml
+
 # Fisher-managed files (installed by `fisher install` from fish_plugins)
 # We track fish_plugins as the source of truth; fisher manages these:
 fish/.config/fish/functions/fisher.fish

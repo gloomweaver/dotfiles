@@ -297,6 +297,57 @@ ui_choose_multi() {
     done
 }
 
+# ui_choose_one RESULT_VAR "Header" "opt1" "opt2" ...
+# Sets scalar variable via eval (Bash 3.2 safe). Returns non-zero if cancelled.
+ui_choose_one() {
+    local _out_var="$1"
+    local _header="$2"
+    shift 2
+    local _options=("$@")
+
+    eval "$_out_var=\"\""
+
+    if [[ "$USE_GUM" == "1" ]] && ui_is_interactive; then
+        local _hint="↑/↓: move · Enter: select · Esc: cancel"
+        local _full_header
+        _full_header="$(printf "%s\n%s" "$_header" "$(gum style --foreground "$CTP_OVERLAY0" "$_hint")")"
+
+        local _selected="" _rc=0
+        _selected="$(gum choose --height 10 --header "$_full_header" "${_options[@]}")" || _rc=$?
+        if (( _rc != 0 )); then
+            return "$_rc"
+        fi
+        eval "$_out_var=\"\$_selected\""
+        return 0
+    fi
+
+    if ui_is_interactive; then
+        echo ""
+        echo -e "  ${ANSI_BOLD}$_header${ANSI_NC}"
+        local _i=1 _opt
+        for _opt in "${_options[@]}"; do
+            printf "    %d) %s\n" "$_i" "$_opt"
+            ((_i++))
+        done
+        local _input=""
+        read -r -p "  Choice [1]: " _input
+        _input="${_input:-1}"
+        if [[ "$_input" =~ ^[0-9]+$ ]]; then
+            local _idx=$((_input - 1))
+            if (( _idx >= 0 && _idx < ${#_options[@]} )); then
+                local _picked="${_options[$_idx]}"
+                eval "$_out_var=\"\$_picked\""
+                return 0
+            fi
+        fi
+        return 1
+    fi
+
+    # Non-interactive fallback: first option
+    local _first="${_options[0]}"
+    eval "$_out_var=\"\$_first\""
+}
+
 # ── Spinner Wrapper ──────────────────────────────────────
 # Runs a non-interactive command behind a gum spinner; prints log tail on failure.
 # Usage: ui_spin "Title" command arg1 arg2...

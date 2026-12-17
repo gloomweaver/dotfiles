@@ -6,3 +6,8 @@ LICENSE.*
 
 # Fish-specific: fish_variables is machine-local
 fish_variables
+
+# OrbStack-managed absolute symlinks (Stow 2.4 refuses absolute symlinks if completions/ is unfolded)
+completions/docker\.fish
+completions/kubectl\.fish
+completions/orbctl\.fish
