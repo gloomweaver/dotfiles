@@ -255,7 +255,7 @@ Inside the picker: `Ctrl+j/k` navigate, `Esc` close, `Enter` open, `Ctrl+q` send
 
 ### Installed LSP servers
 
-lua, typescript, go, rust, python, json, yaml, html, css, bash, elixir, tailwindcss
+lua, typescript, go, rust, c/c++ (clangd), python, json, yaml, html, css, bash, elixir, tailwindcss
 
 ---
 

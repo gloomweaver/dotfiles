@@ -589,7 +589,7 @@ elif [[ "$DISTRO" == "fedora" ]]; then
     PKG_OPTIONS=(
         "core — Core CLI & Shell (fish · tmux · nvim · starship · lazygit · rg · fd · fzf · bat · eza)"
         "extras — Terminal Extras (yazi · ranger · gh · lazydocker · httpie · cloc · nmap · tree-sitter)"
-        "dev — Dev & Languages (mise · go · rustup · uv · pipx · protobuf)"
+        "dev — Dev & Languages (mise · clangd · go · rustup · uv · pipx · protobuf)"
         "cloud — Cloud & Kubernetes [optional] (kubectl · helm · k9s · awscli2)"
         "media — Media & Docs CLI [optional] (ImageMagick · ffmpeg · pandoc · yt-dlp)"
     )

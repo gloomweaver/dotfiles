@@ -180,6 +180,8 @@ fedora_install_dev() {
         pipx
         protobuf-compiler
         pkgconf
+        clang-tools-extra
+        glibc-devel
     )
 
     info "Installing dev packages via dnf..."

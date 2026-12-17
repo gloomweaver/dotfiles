@@ -16,23 +16,27 @@ return {
       "mason-org/mason.nvim",
     },
     config = function()
+      local servers = {
+        "lua_ls",         -- Lua
+        "ts_ls",          -- TypeScript/JavaScript
+        "gopls",          -- Go
+        "rust_analyzer",  -- Rust
+        "pyright",        -- Python
+        "jsonls",         -- JSON
+        "yamlls",         -- YAML
+        "html",           -- HTML
+        "cssls",          -- CSS
+        "bashls",         -- Bash
+        "elixirls",       -- Elixir
+        "tailwindcss",    -- Tailwind CSS
+      }
+      -- Mason's prebuilt clangd has no Linux ARM64 binary; skip if system clangd is present
+      if vim.fn.executable("clangd") == 0 then
+        table.insert(servers, "clangd")
+      end
       require("mason-lspconfig").setup({
         -- Auto-install these servers
-        ensure_installed = {
-          "lua_ls",         -- Lua
-          "ts_ls",          -- TypeScript/JavaScript
-          "gopls",          -- Go
-          "rust_analyzer",  -- Rust
-          "pyright",        -- Python
-          "jsonls",         -- JSON
-          "yamlls",         -- YAML
-          "html",           -- HTML
-          "cssls",          -- CSS
-          "bashls",         -- Bash
-          "elixirls",       -- Elixir
-          "tailwindcss",    -- Tailwind CSS
-          "clangd",         -- C/C++
-        },
+        ensure_installed = servers,
       })
     end,
   },
@@ -183,6 +187,15 @@ return {
       })
       vim.lsp.config("clangd", {
         capabilities = capabilities,
+        cmd = {
+          "clangd",
+          "--background-index",
+          "--clang-tidy",
+          "--header-insertion=iwyu",
+          "--completion-style=detailed",
+          "--function-arg-placeholders",
+          "--query-driver=/usr/bin/gcc*,/usr/bin/g++*,/usr/bin/cc,/usr/bin/c++,/usr/bin/clang*",
+        },
       })
       vim.lsp.config("pyright", { capabilities = capabilities })
       vim.lsp.config("jsonls", { capabilities = capabilities })
